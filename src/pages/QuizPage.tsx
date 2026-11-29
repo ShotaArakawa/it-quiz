@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { grade, score } from "../lib/quiz.ts";
 import type { AnswerResult, Question } from "../lib/types.ts";
+import { buildReportUrl } from "../lib/settings.ts";
+import { settings } from "../config.ts";
+import { AdSlot } from "../components/AdSlot.tsx";
 
 interface Props {
   title: string;
@@ -110,13 +113,14 @@ export function QuizPage({ title, build, onAnswer, isReview, lockedNote }: Props
             トップへ
           </a>
         </div>
-        <AdSlot />
+        <AdSlot slot="result" />
       </section>
     );
   }
 
   const answered = chosen !== null;
   const correct = answered && grade(question, chosen);
+  const reportUrl = buildReportUrl(settings.reportUrlTemplate, question.id);
   return (
     <section className="panel">
       <div className="quiz-head">
@@ -151,14 +155,14 @@ export function QuizPage({ title, build, onAnswer, isReview, lockedNote }: Props
           <button className="button" onClick={next} autoFocus>
             {index + 1 < questions.length ? "次の問題へ" : "結果を見る"}
           </button>
+          {reportUrl && (
+            <a className="report-link" href={reportUrl} target="_blank" rel="noopener noreferrer">
+              この問題の誤りを報告(問題ID: {question.id})
+            </a>
+          )}
         </div>
       )}
       <p className="hint muted">キーボード: 1〜{question.choices.length} で解答、Enter で次へ</p>
     </section>
   );
-}
-
-/** 広告枠のプレースホルダ。本番では AdSense 等のタグに差し替える(結果画面のみに出す方針) */
-function AdSlot() {
-  return <div className="ad-slot">広告枠(プレースホルダ)</div>;
 }

@@ -3,6 +3,7 @@ import { ALL_QUESTIONS, findSet } from "./data/sets.ts";
 import { playableQuestions, recordAnswer, reviewQueue, shuffle } from "./lib/quiz.ts";
 import { useRoute } from "./lib/router.ts";
 import { createLocalStore } from "./lib/store.ts";
+import { settings } from "./config.ts";
 import type { Progress, Question } from "./lib/types.ts";
 import { HomePage } from "./pages/HomePage.tsx";
 import { QuizPage } from "./pages/QuizPage.tsx";
@@ -82,7 +83,18 @@ export function App() {
         </nav>
       </header>
       <main>{body}</main>
-      <footer className="site-footer">問題はすべてオリジナルです。学習記録はこのブラウザにだけ保存されます。</footer>
+      <footer className="site-footer">
+        <p>問題はすべてオリジナルです。学習記録はこのブラウザにだけ保存されます。</p>
+        <nav className="footer-nav">
+          <a href="/terms.html">利用規約</a>
+          <a href="/privacy.html">プライバシーポリシー</a>
+          {settings.contactUrl && (
+            <a href={settings.contactUrl} target="_blank" rel="noopener noreferrer">
+              お問い合わせ
+            </a>
+          )}
+        </nav>
+      </footer>
     </div>
   );
 }

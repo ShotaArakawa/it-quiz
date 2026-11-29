@@ -428,3 +428,66 @@ h2 {
   color: var(--muted);
   font-size: 0.8rem;
 }
+
+.ad-wrap {
+  margin-top: 24px;
+}
+
+.ad-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.report-link {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.8rem;
+}
+
+.site-footer p {
+  margin: 0 0 6px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.footer-nav a {
+  color: var(--muted);
+}
+
+/* 利用規約・プライバシーポリシー(静的ページ) */
+.legal h2 {
+  margin-top: 28px;
+}
+
+.legal ol,
+.legal ul {
+  padding-left: 1.4em;
+}
+
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.legal th,
+.legal td {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal .draft {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.85rem;
+}

@@ -1,6 +1,8 @@
 import { QUESTION_SETS } from "../data/sets.ts";
 import { isUnlocked } from "../lib/quiz.ts";
 import type { Progress } from "../lib/types.ts";
+import { settings } from "../config.ts";
+import { AdSlot } from "../components/AdSlot.tsx";
 
 interface Props {
   progress: Progress;
@@ -10,7 +12,7 @@ interface Props {
 export function HomePage({ progress, onUpdate }: Props) {
   const reviewCount = Object.keys(progress.misses).length;
 
-  // 決済のモック。本実装では Stripe Checkout 等の完了後にサーバー側で購入済みを記録する
+  // 決済のモック(開発時か VITE_ENABLE_DEMO_PURCHASE=true の時だけ表示)。本実装では Stripe Checkout 等の完了後にサーバー側で購入済みを記録する
   const mockUnlock = (setId: string) => {
     onUpdate({ ...progress, unlockedSets: [...new Set([...progress.unlockedSets, setId])] });
   };
@@ -51,16 +53,20 @@ export function HomePage({ progress, onUpdate }: Props) {
                 <a className="button" href={`#/quiz/${set.id}`}>
                   {unlocked ? "解く" : `お試し(${set.trialCount}問)`}
                 </a>
-                {!unlocked && (
-                  <button className="button secondary" onClick={() => mockUnlock(set.id)}>
-                    購入する(デモ・課金なし)
-                  </button>
-                )}
+                {!unlocked &&
+                  (settings.demoPurchase ? (
+                    <button className="button secondary" onClick={() => mockUnlock(set.id)}>
+                      購入する(デモ・課金なし)
+                    </button>
+                  ) : (
+                    <span className="muted small">全問版は準備中です</span>
+                  ))}
               </div>
             </li>
           );
         })}
       </ul>
+      <AdSlot slot="home" />
     </>
   );
 }
