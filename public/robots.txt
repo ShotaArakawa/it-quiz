@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://it-quiz-3ej.pages.dev/sitemap.xml
